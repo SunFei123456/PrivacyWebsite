@@ -1,0 +1,209 @@
+/* style.css - Modern Editorial Style */
+:root {
+    --bg-color: #fdfdfd;       /* 纸张白 */
+    --text-color: #2c3e50;     /* 深蓝灰，比纯黑更柔和 */
+    --accent-color: #2980b9;   /* 专业的深蓝色 */
+    --accent-hover: #1abc9c;   /* 青绿色用于交互 */
+    --warning-color: #c0392b;  /* 深红色用于警告 */
+    --card-bg: #ffffff;        /* 纯白卡片 */
+    --border-color: #eaeaea;   /* 极淡的边框 */
+    --font-serif: 'Georgia', 'Times New Roman', serif; /* 衬线体用于标题 */
+    --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif; /* 无衬线体用于正文 */
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: #f4f7f6; /* 极淡的灰背景，突出卡片 */
+    color: var(--text-color);
+    margin: 0;
+    padding: 0;
+    line-height: 1.8; /* 增加行高，提升阅读体验 */
+}
+
+/* 顶部导航 */
+header {
+    background-color: #ffffff;
+    padding: 25px 0;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.02);
+}
+
+header h1 {
+    margin: 0;
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: #333;
+    text-transform: uppercase;
+}
+
+/* 主容器 */
+.container {
+    max-width: 1060px; /* 稍微收窄，更像文章阅读模式 */
+    margin: 60px auto;
+    padding: 0 20px;
+}
+
+/* 页面大标题 */
+h1.page-title {
+    text-align: left; /* 左对齐，更具现代感 */
+    font-family: var(--font-serif);
+    font-size: 3rem; /* 巨大号字体 */
+    line-height: 1.2;
+    margin-bottom: 50px;
+    color: #000;
+    border-bottom: 4px solid var(--accent-color);
+    padding-bottom: 20px;
+    display: inline-block;
+}
+
+/* 针对暗面页面的标题特殊处理 */
+h1.page-title[style*="color: #ff5252"] {
+    border-bottom-color: var(--warning-color) !important;
+    color: var(--warning-color) !important;
+}
+
+/* 章节标题 */
+h2 {
+    font-family: var(--font-serif);
+    color: #000;
+    font-size: 1.8rem;
+    margin-top: 60px;
+    margin-bottom: 20px;
+    border-left: none; /* 去掉之前的左侧边框 */
+    padding-left: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+}
+
+.risk-h2 {
+    color: var(--warning-color);
+    border-bottom-color: rgba(192, 57, 43, 0.2);
+}
+
+h3 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    color: #444;
+    margin-top: 25px;
+    margin-bottom: 10px;
+}
+
+/* 卡片样式 */
+.card {
+    background-color: var(--card-bg);
+    padding: 40px; /* 增加留白 */
+    border: 1px solid var(--border-color);
+    border-radius: 4px; /* 锐利的圆角 */
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); /* 极其柔和的阴影 */
+    transition: transform 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 15px 40px rgba(0,0,0,0.06);
+}
+
+/* 列表样式 */
+ul {
+    padding-left: 20px;
+    color: #555;
+}
+
+li {
+    margin-bottom: 12px;
+}
+
+li strong {
+    color: #000;
+}
+
+/* 按钮区域 */
+.btn-container {
+    text-align: left; /* 左对齐 */
+    margin-top: 80px;
+    margin-bottom: 80px;
+    padding-top: 40px;
+    border-top: 1px solid #ddd;
+}
+
+/* 按钮样式 */
+.btn {
+    display: inline-block;
+    background-color: #000; /* 纯黑按钮，极简 */
+    color: #fff;
+    padding: 16px 32px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 2px; /* 方正的按钮 */
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.btn-risk {
+    background-color: var(--warning-color);
+}
+
+.btn-risk:hover {
+    background-color: #a93226;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 40px;
+    font-size: 0.9rem;
+    color: #999;
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    font-family: var(--font-serif);
+    font-style: italic;
+}
+
+/* Navigation styles */
+.main-nav {
+    margin-top: 12px;
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    align-items: center;
+}
+.main-nav a {
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+.main-nav a:hover {
+    background-color: rgba(41,128,185,0.08);
+    color: var(--accent-color);
+    transform: translateY(-1px);
+}
+.main-nav a.active {
+    background-color: var(--accent-color);
+    color: #fff;
+    box-shadow: 0 6px 18px rgba(41,128,185,0.15);
+}
+
+@media (max-width: 520px) {
+    .main-nav {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    .main-nav a {
+        padding: 6px 10px;
+        font-size: 0.95rem;
+    }
+}
